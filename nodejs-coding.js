@@ -502,38 +502,3 @@ myEmitter.emit("userCreated", {
   id: 1,
   name: "Alice",
 });
-
-// ============================================================
-// QUICK MODULE REFERENCE
-// ============================================================
-//
-// File System:
-// fs.readFile(), fs.writeFile(), fs.appendFile()
-// fs.readdir(), fs.stat(), fs.access()
-// fs.createReadStream(), fs.createWriteStream(), fs.watch()
-//
-// HTTP:
-// http.createServer(), http.request(), http.get()
-//
-// HTTPS:
-// https.get()
-//
-// Path:
-// path.join(), path.resolve()
-//
-// Process:
-// process.argv, process.env
-//
-// Network:
-// net.createServer()
-//
-// URL:
-// URL, URLSearchParams
-//
-// Events:
-// EventEmitter, .on(), .emit()
-//
-// Other Packages:
-// nodemailer
-//
-// ============================================================
