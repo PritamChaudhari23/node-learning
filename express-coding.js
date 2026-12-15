@@ -14,10 +14,10 @@ const app = express();
 const PORT = 3000;
 const JWT_SECRET = process.env.JWT_SECRET || "replace-this-secret";
 
-// ============================================================
-// 1. REQUEST LOGGING AND CUSTOM MIDDLEWARE
-// Original Q2, Q5, Q18
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 2.Build a simple Express app that handles GET and POST requests, logging the request method and URL.
+// 5.Create an Express middleware that logs the request details (method, URL, timestamp) for every request.
+// 18.Build an Express application that logs all HTTP requests using middleware.
 
 function requestLogger(req, res, next) {
   console.log({
@@ -38,10 +38,10 @@ app.use(requestLogger);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ============================================================
-// 2. CRUD OPERATIONS – GET, POST, PUT, PATCH, DELETE
-// Original Q3, Q21, Q26
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 3.Create a REST API with CRUD operations (Create, Read, Update, Delete) using Express and an in-memory array.
+// 21.Build a simple to-do app with Express.js that allows adding, updating, and deleting tasks.
+// 26.Build a route to update user details (e.g., username, email) using PUT or PATCH requests.
 
 let users = [
   { id: 1, name: "Alice", email: "alice@example.com" },
@@ -114,10 +114,10 @@ app.delete("/users/:id", (req, res) => {
   res.json({ message: "User deleted successfully" });
 });
 
-// ============================================================
-// 3. LOGIN, REGISTRATION, FORM HANDLING AND VALIDATION
-// Original Q6, Q10, Q16
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 6.Build a login API using POST and implement basic input validation (e.g., username and password).
+// 10.Create a form handling route that parses form data from a POST request and returns the data in JSON format.
+// 16.Write an Express.js API that handles user registration and validation of email format.
 
 let registeredUsers = [];
 
@@ -184,10 +184,9 @@ app.post("/login", async (req, res, next) => {
   }
 });
 
-// ============================================================
-// 4. QUERY FILTERING AND PAGINATION
-// Original Q8, Q17
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 8.Implement an Express.js API with query parameters to fetch data based on filters (e.g., `?category=tech`).
+// 17.Create a route that implements pagination for returning a limited number of results.
 
 app.get("/products", (req, res) => {
   const { category, page = 1, limit = 5 } = req.query;
@@ -224,10 +223,10 @@ app.get("/products", (req, res) => {
   });
 });
 
-// ============================================================
-// 5. JWT AUTHENTICATION AND PROTECTED ROUTES
-// Original Q9, Q25, Q30
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 9.Build a simple authentication system with JWT (JSON Web Tokens) to secure your routes.
+// 25.Implement an Express middleware to authenticate users with a token from the request headers.
+// 30.Build an API that uses Express and JWT for user authentication and protects certain routes with JWT verification.
 
 function authenticateToken(req, res, next) {
   const authHeader = req.headers.authorization;
@@ -265,10 +264,9 @@ app.get("/protected", authenticateToken, (req, res) => {
   });
 });
 
-// ============================================================
-// 6. MONGODB / MONGOOSE INTEGRATION AND CRUD
-// Original Q11, Q24
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 11.Create an Express.js application that integrates with a database (e.g., MongoDB or MySQL).
+// 24.Create an Express.js app that connects to a database (MongoDB, PostgreSQL) and handles CRUD operations.
 
 // Configure your MongoDB connection before running this section.
 // Example: mongodb://127.0.0.1:27017/express_learning
@@ -343,10 +341,9 @@ app.delete("/db/users/:id", async (req, res, next) => {
   }
 });
 
-// ============================================================
-// 7. JSON RESPONSES AND DYNAMIC ROUTE PARAMETERS
-// Original Q7, Q27
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 7.Create an Express.js route that returns data in JSON format.
+// 27.Create an Express route that serves a dynamically generated JSON response based on request parameters.
 
 app.get("/api/message", (req, res) => {
   res.json({
@@ -362,18 +359,15 @@ app.get("/api/users/:id", (req, res) => {
   });
 });
 
-// ============================================================
-// 8. SERVE STATIC FILES
-// Original Q4
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 4.Build an Express application that serves static files (e.g., images, CSS, JavaScript) from a directory.
 
 // Create a public folder and put index.html inside it.
 app.use("/static", express.static("public"));
 
-// ============================================================
-// 9. ERROR-HANDLING AND 404 MIDDLEWARE
-// Original Q12, Q28
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 12.Implement error handling middleware to catch errors and return proper HTTP status codes with error messages.
+// 28.Build a 404 error page using Express for handling unrecognized routes.
 
 // 404 middleware
 app.use((req, res, next) => {
@@ -391,10 +385,8 @@ app.use((error, req, res, next) => {
   });
 });
 
-// ============================================================
-// 10. DYNAMIC HTML RENDERING
-// Original Q13
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 13.Create an Express.js application that serves a dynamic HTML page (e.g., rendering a list of users).
 
 app.get("/profile/:name", (req, res) => {
   const name = req.params.name;
@@ -413,10 +405,8 @@ app.get("/profile/:name", (req, res) => {
   `);
 });
 
-// ============================================================
-// 11. FILE UPLOADS USING MULTER
-// Original Q15
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 15.Create a route that supports file uploads using the `multer` middleware.
 
 const storage = multer.diskStorage({
   destination: (req, file, callback) => {
@@ -445,10 +435,8 @@ app.post("/upload", upload.single("file"), (req, res) => {
   });
 });
 
-// ============================================================
-// 12. SESSION-BASED AUTHENTICATION
-// Original Q19
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 19.Create a session management system using Express and `express-session`.
 
 app.use(
   session({
@@ -491,10 +479,8 @@ app.post("/session/logout", (req, res) => {
   });
 });
 
-// ============================================================
-// 13. CORS CONFIGURATION
-// Original Q20
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 20.Create an Express.js app that handles CORS (Cross-Origin Resource Sharing) for different origins.
 
 // Configure allowed origins instead of allowing every origin in production.
 app.use(
@@ -505,10 +491,8 @@ app.use(
   }),
 );
 
-// ============================================================
-// 14. CALL EXTERNAL APIs USING AXIOS
-// Original Q22
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 22.Create an Express.js route to fetch data from a remote API (using `axios` or `fetch`).
 
 app.get("/external-posts", async (req, res, next) => {
   try {
@@ -522,10 +506,9 @@ app.get("/external-posts", async (req, res, next) => {
   }
 });
 
-// ============================================================
-// 15. INPUT SANITIZATION, XSS PREVENTION AND RATE LIMITING
-// Original Q23, Q29
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 23.Create a route that performs input sanitization to prevent XSS (Cross-site Scripting) attacks.
+// 29.Create an Express.js app that supports rate-limiting to prevent excessive API calls.
 
 // Rate limiting
 const apiLimiter = rateLimit({
