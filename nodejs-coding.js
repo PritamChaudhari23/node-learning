@@ -55,8 +55,6 @@ function createHttpServer() {
   });
 }
 
-// createHttpServer();
-
 // ============================================================
 // 2. REST API USING NODE'S HTTP MODULE
 // GET, POST, PUT, DELETE and URL parsing
@@ -141,8 +139,6 @@ function createRestApiServer() {
   });
 }
 
-// createRestApiServer();
-
 // ============================================================
 // 3. FETCH API DATA, TRANSFORM JSON AND TRACK RESPONSE TIME
 // Combines original Q3, Q12, Q21
@@ -175,8 +171,6 @@ async function fetchAndProcessData() {
     console.error("Error fetching data:", error);
   }
 }
-
-// fetchAndProcessData();
 
 // ============================================================
 // 4. FILE SYSTEM – READ, WRITE, APPEND AND PROCESS JSON
@@ -214,8 +208,6 @@ async function processFile() {
     console.error("File operation failed:", error);
   }
 }
-
-// processFile();
 
 // ============================================================
 // 5. DIRECTORY OPERATIONS – LIST, RECURSE, CHECK EXISTENCE,
@@ -258,8 +250,6 @@ async function inspectDirectory(dirPath) {
   }
 }
 
-// inspectDirectory(path.join(__dirname, "data"));
-
 // ============================================================
 // 6. READ LARGE FILE USING STREAMS
 // Original Q19
@@ -284,8 +274,6 @@ function readLargeFile() {
   });
 }
 
-// readLargeFile();
-
 // ============================================================
 // 7. WATCH A DIRECTORY FOR FILE CHANGES
 // Original Q11
@@ -302,8 +290,6 @@ function watchDirectory() {
     }
   });
 }
-
-// watchDirectory();
 
 // ============================================================
 // 8. CREATE A TCP SERVER
@@ -332,8 +318,6 @@ function createTcpServer() {
     console.log("TCP server running on port 4000");
   });
 }
-
-// createTcpServer();
 
 // ============================================================
 // 9. COMMAND-LINE ARGUMENTS AND CALCULATOR
@@ -383,8 +367,6 @@ function calculator() {
   console.log("Result:", result);
 }
 
-// calculator();
-
 // ============================================================
 // 10. LOG MESSAGES TO A FILE WITH TIMESTAMPS
 // Original Q6
@@ -403,8 +385,6 @@ async function logMessage(message) {
     console.error("Error writing log:", error);
   }
 }
-
-// logMessage("Application started");
 
 // ============================================================
 // 11. FILE UPLOAD – CLIENT AND SERVER
@@ -473,9 +453,6 @@ function uploadFile() {
   fs.createReadStream(filePath).pipe(request);
 }
 
-// createUploadServer();
-// uploadFile();
-
 // ============================================================
 // 12. SEND EMAIL USING NODEMAILER
 // Original Q23
@@ -506,8 +483,6 @@ async function sendEmail() {
   }
 }
 
-// sendEmail();
-
 // ============================================================
 // 13. PROMISE-BASED DELAY
 // Original Q27
@@ -526,8 +501,6 @@ async function runWithDelay() {
 
   console.log("Executed after 2 seconds");
 }
-
-// runWithDelay();
 
 // ============================================================
 // 14. CUSTOM EVENT EMITTER
