@@ -11,10 +11,10 @@ const { URL } = require("url");
 const EventEmitter = require("events");
 const nodemailer = require("nodemailer");
 
-// ============================================================
-// 1. HTTP SERVER – ROUTES, DYNAMIC CONTENT AND FILE SERVING
-// Combines original Q2, Q14, Q25
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 2.Create a basic HTTP server in Node.js that responds with "Hello World" when accessed.
+// 14.Write a Node.js script that serves a file over HTTP (e.g., an HTML file or image).
+// 25.Build a small HTTP server that serves dynamic content based on the URL path (e.g., "/home", "/about").
 
 function createHttpServer() {
   const server = http.createServer((req, res) => {
@@ -55,11 +55,9 @@ function createHttpServer() {
   });
 }
 
-// ============================================================
-// 2. REST API USING NODE'S HTTP MODULE
-// GET, POST, PUT, DELETE and URL parsing
-// Combines original Q16, Q22
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 16.Create a simple REST API with GET, POST, PUT, and DELETE methods using Node.js’ HTTP module.
+// 22.Create a program that parses a URL and extracts its components (e.g., protocol, hostname, path).
 
 let dataStore = [
   { id: "1", name: "Alice" },
@@ -139,11 +137,11 @@ function createRestApiServer() {
   });
 }
 
-// ============================================================
-// 3. FETCH API DATA, TRANSFORM JSON AND TRACK RESPONSE TIME
-// Combines original Q3, Q12, Q21
+// -----------------------------------------------------------------------------------------------------------------------------
+// 3.Build a Node.js program that fetches data from a public API (e.g., JSONPlaceholder) and logs the result.
+// 12.Implement a Node.js program that fetches and processes JSON data, transforming it into a specific structure.
+// 21.Write a script that tracks the response time of an HTTP request.
 // Requires Node.js 18+
-// ============================================================
 
 async function fetchAndProcessData() {
   const apiUrl = "https://jsonplaceholder.typicode.com/posts";
@@ -172,10 +170,11 @@ async function fetchAndProcessData() {
   }
 }
 
-// ============================================================
-// 4. FILE SYSTEM – READ, WRITE, APPEND AND PROCESS JSON
-// Combines original Q1, Q5, Q9, Q26
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 1.Create a Node.js script that reads a file from the filesystem and logs its content to the console.
+// 5.Create a script to write an array of objects into a JSON file.
+// 9.Build a script that takes an input file, converts its content to uppercase, and saves it to another file.
+// 26.Create a program that reads data from a file, processes it, and then writes the result back to another file.
 
 async function processFile() {
   const inputPath = path.join(__dirname, "input.json");
@@ -209,11 +208,11 @@ async function processFile() {
   }
 }
 
-// ============================================================
-// 5. DIRECTORY OPERATIONS – LIST, RECURSE, CHECK EXISTENCE,
-// CALCULATE TOTAL FILE SIZE
-// Combines original Q7, Q13, Q20, Q29
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 7.Create a Node.js script that asynchronously reads files in a directory and prints out the file names.
+// 13.Create a Node.js function to handle a recursive directory listing (print nested folders and files).
+// 20.Implement a Node.js script to check if a file or directory exists.
+// 29.Write a program that calculates and logs the total size of all files in a directory recursively.
 
 async function inspectDirectory(dirPath) {
   let totalSize = 0;
@@ -250,10 +249,8 @@ async function inspectDirectory(dirPath) {
   }
 }
 
-// ============================================================
-// 6. READ LARGE FILE USING STREAMS
-// Original Q19
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 19.Create a Node.js program that reads a large file in chunks to prevent memory overload.
 
 function readLargeFile() {
   const stream = fs.createReadStream("largefile.txt", {
@@ -274,10 +271,8 @@ function readLargeFile() {
   });
 }
 
-// ============================================================
-// 7. WATCH A DIRECTORY FOR FILE CHANGES
-// Original Q11
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 11.Create a file watcher in Node.js that watches for file changes in a directory and logs changes to the console.
 
 function watchDirectory() {
   const directoryPath = path.join(__dirname, "data");
@@ -291,10 +286,8 @@ function watchDirectory() {
   });
 }
 
-// ============================================================
-// 8. CREATE A TCP SERVER
-// Original Q8
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 8.Build a Node.js script to create a basic TCP server that listens on a port and prints incoming messages.
 
 function createTcpServer() {
   const server = net.createServer((socket) => {
@@ -319,11 +312,10 @@ function createTcpServer() {
   });
 }
 
-// ============================================================
-// 9. COMMAND-LINE ARGUMENTS AND CALCULATOR
-// Combines original Q4, Q10
+// -----------------------------------------------------------------------------------------------------------------------------
+// 4.Create a Node.js program that takes command-line arguments and logs them to the console.
+// 10.Create a Node.js program that implements a simple calculator supporting addition, subtraction, multiplication, and division from user input.
 // Example: node app.js add 10 20
-// ============================================================
 
 function calculator() {
   const [operation, num1, num2] = process.argv.slice(2);
@@ -367,10 +359,8 @@ function calculator() {
   console.log("Result:", result);
 }
 
-// ============================================================
-// 10. LOG MESSAGES TO A FILE WITH TIMESTAMPS
-// Original Q6
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 6.Implement a simple logging system in Node.js that logs messages to a file with timestamps.
 
 async function logMessage(message) {
   const filePath = path.join(__dirname, "application.log");
@@ -386,11 +376,10 @@ async function logMessage(message) {
   }
 }
 
-// ============================================================
-// 11. FILE UPLOAD – CLIENT AND SERVER
-// Combines original Q17, Q24
+// -----------------------------------------------------------------------------------------------------------------------------
+// 17.Create a Node.js script that uploads a file to a remote server using the `http` module or a package like `axios`.
+// 24.Write a Node.js program to create a server that handles file uploads.
 // Run server first, then run uploadFile()
-// ============================================================
 
 // Server: receives and saves an uploaded file
 function createUploadServer() {
@@ -453,11 +442,9 @@ function uploadFile() {
   fs.createReadStream(filePath).pipe(request);
 }
 
-// ============================================================
-// 12. SEND EMAIL USING NODEMAILER
-// Original Q23
+// -----------------------------------------------------------------------------------------------------------------------------
+// 23.Build a Node.js script that sends an email using the `nodemailer` package.
 // Requires: npm install nodemailer
-// ============================================================
 
 async function sendEmail() {
   const transporter = nodemailer.createTransport({
@@ -483,10 +470,8 @@ async function sendEmail() {
   }
 }
 
-// ============================================================
-// 13. PROMISE-BASED DELAY
-// Original Q27
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 27.Write a Node.js function that implements a basic promise-based delay or sleep function.
 
 function delay(ms) {
   return new Promise((resolve) => {
@@ -502,10 +487,8 @@ async function runWithDelay() {
   console.log("Executed after 2 seconds");
 }
 
-// ============================================================
-// 14. CUSTOM EVENT EMITTER
-// Original Q28
-// ============================================================
+// -----------------------------------------------------------------------------------------------------------------------------
+// 28.Create a Node.js script to implement a custom EventEmitter and handle custom events.
 
 class MyEmitter extends EventEmitter {}
 
